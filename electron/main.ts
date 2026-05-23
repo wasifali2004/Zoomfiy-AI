@@ -53,7 +53,7 @@ import {
 } from "./windows";
 
 const electronMainDir = path.dirname(fileURLToPath(import.meta.url));
-const IS_SMOKE_EXPORT = process.env.RECORDLY_SMOKE_EXPORT === "1";
+const IS_SMOKE_EXPORT = process.env.ZOOMIFY_SMOKE_EXPORT === "1";
 
 function ignoreBrokenConsolePipe(stream: NodeJS.WritableStream | undefined) {
 	stream?.on("error", (error: NodeJS.ErrnoException) => {
@@ -198,7 +198,7 @@ let defaultTrayIcon: ReturnType<typeof getTrayIcon> | null = null;
 let recordingTrayIcon: ReturnType<typeof getTrayIcon> | null = null;
 
 function getPlatformAppIconFilename(size: 32 | 128 | 512) {
-	const baseName = process.platform === "darwin" ? "recordlymac" : "recordly";
+	const baseName = process.platform === "darwin" ? "zoomifymac" : "zoomify";
 	return `app-icons/${baseName}-${size}.png`;
 }
 
@@ -543,22 +543,22 @@ function syncDockIcon() {
 function getUpdateNotificationTitle(payload: UpdateToastPayload) {
 	switch (payload.phase) {
 		case "available":
-			return `Recordly ${payload.version} is available`;
+			return `Zoomify ${payload.version} is available`;
 		case "downloading":
-			return `Downloading Recordly ${payload.version}`;
+			return `Downloading Zoomify ${payload.version}`;
 		case "ready":
-			return `Recordly ${payload.version} is ready`;
+			return `Zoomify ${payload.version} is ready`;
 		case "error":
-			return `Recordly ${payload.version} needs attention`;
+			return `Zoomify ${payload.version} needs attention`;
 	}
 }
 
 function getUpdateNotificationBody(payload: UpdateToastPayload) {
 	switch (payload.phase) {
 		case "available":
-			return "Click to install the update and restart Recordly.";
+			return "Click to install the update and restart Zoomify.";
 		case "downloading":
-			return "Recordly is downloading the update and will restart when it is ready.";
+			return "Zoomify is downloading the update and will restart when it is ready.";
 		case "ready":
 			return "Click to install the downloaded update and restart.";
 		case "error":
@@ -733,7 +733,7 @@ ipcMain.handle("check-for-app-updates", async () => {
 function updateTrayMenu(recording: boolean = false) {
 	if (!tray) return;
 	const trayIcon = recording ? getRecordingTrayIcon() : getDefaultTrayIcon();
-	const trayToolTip = recording ? `Recording: ${selectedSourceName}` : "Recordly";
+	const trayToolTip = recording ? `Recording: ${selectedSourceName}` : "Zoomify";
 	const menuTemplate = recording
 		? [
 				{
@@ -900,7 +900,7 @@ app.on("second-instance", () => {
 // Register all IPC handlers when app is ready
 app.whenReady().then(async () => {
 	if (process.platform === "win32") {
-		app.setAppUserModelId("dev.recordly.app");
+		app.setAppUserModelId("dev.zoomify.app");
 	}
 
 	session.defaultSession.setPermissionCheckHandler((_webContents, permission) => {
@@ -998,17 +998,17 @@ app.whenReady().then(async () => {
 
 	registerExtensionIpcHandlers();
 
-	if (IS_SMOKE_EXPORT || process.env.RECORDLY_DEV_OPEN_RECORDING_INPUT) {
+	if (IS_SMOKE_EXPORT || process.env.ZOOMIFY_DEV_OPEN_RECORDING_INPUT) {
 		await logSmokeExportGpuDiagnostics();
 		if (IS_SMOKE_EXPORT) {
 			const smokeSource =
-				process.env.RECORDLY_SMOKE_EXPORT_PROJECT ??
-				process.env.RECORDLY_SMOKE_EXPORT_INPUT ??
+				process.env.ZOOMIFY_SMOKE_EXPORT_PROJECT ??
+				process.env.ZOOMIFY_SMOKE_EXPORT_INPUT ??
 				"<missing input>";
 			console.log(`[smoke-export] Starting editor smoke export for ${smokeSource}`);
 		} else {
 			console.log(
-				`[dev-open-recording] Starting editor for ${process.env.RECORDLY_DEV_OPEN_RECORDING_INPUT}`,
+				`[dev-open-recording] Starting editor for ${process.env.ZOOMIFY_DEV_OPEN_RECORDING_INPUT}`,
 			);
 		}
 		createEditorWindowWrapper();

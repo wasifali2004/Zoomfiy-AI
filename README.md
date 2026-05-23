@@ -1,7 +1,13 @@
 Language: EN | [简中](README.zh-CN.md)
 
+# Zoomify
+
+Screen recorder with automatic zoom.
+
+Record beautiful screen recordings that keep your viewer focused. Zoomify follows your cursor with smooth automatic zoom and pan, lets you refine motion after recording, and exports polished videos for Windows and Mac.
+
 <p align="center">
-  <img width="220" alt="Recordly Logo" src="https://github.com/user-attachments/assets/414b8838-6731-45d4-a815-6e3c0aa1fe52" />
+  <img width="220" alt="Zoomify Logo" src="https://github.com/user-attachments/assets/414b8838-6731-45d4-a815-6e3c0aa1fe52" />
 </p>
 
 <p align="center">
@@ -9,25 +15,25 @@ Language: EN | [简中](README.zh-CN.md)
   <img src="https://img.shields.io/badge/open%20source-AGPL3.0-2563eb?style=for-the-badge" alt="AGPL 3.0 license" />
 </p>
 
-### Create polished screen recordings without editing.
-[Recordly](https://www.recordly.dev) is an **open-source screen recorder** and editor for **walkthroughs, demos, product videos**, and more. 
+### Screen recorder with automatic zoom.
+[Zoomify](https://www.zoomify.dev) is an **open-source screen recorder** and editor for **walkthroughs, demos, product videos**, and more.
 **Accepting PRs.** [Donate](https://ko-fi.com/webadderall/goal?g=0)
 
 https://github.com/user-attachments/assets/9b66c71d-ac97-49ff-a0c9-63ac26edf2e4
 
 ---
 # Sponsors
-> Keep Recordly open-source and <a href="https://github.com/sponsors/webadderall">get eyes on your logo</a>
+> Keep Zoomify open-source and <a href="https://github.com/sponsors/webadderall">get eyes on your logo</a>
 
-<a href="https://coderabbit.link/recordly"><img width="400" alt="CodeRabbit Typemark" src="https://github.com/user-attachments/assets/3926ecfd-8652-4f2d-8da8-ac7641017cf5" /></a>
+<a href="https://coderabbit.link/zoomify"><img width="400" alt="CodeRabbit Typemark" src="https://github.com/user-attachments/assets/3926ecfd-8652-4f2d-8da8-ac7641017cf5" /></a>
 
 ---
 
-## What is Recordly?
+## What is Zoomify?
 
-Recordly is a desktop app for recording and editing screen captures with motion-driven presentation tools built in. Instead of sending raw footage to a motion designer just to add zooms, cursor polish, or a styled background, Recordly handles that workflow in one place for free.
+Zoomify is a desktop app for recording and editing screen captures with motion-driven presentation tools built in. Instead of sending raw footage to a motion designer just to add zooms, cursor polish, or a styled background, Zoomify handles that workflow in one place for free.
 
-Recordly runs on:
+Zoomify runs on:
 
 - **macOS** 14.0+
 - **Windows** 10 Build 19041+
@@ -44,21 +50,21 @@ Platform notes:
 # Core Features
 
 ## Auto-zooms, cursor polish, and styled frames
-Recordly can automatically emphasize activity with zoom suggestions, smooth cursor movement, add motion effects, and place the final composition inside a styled frame with wallpapers, colors, gradients, blur, padding, and shadows.
+Zoomify can automatically emphasize activity with zoom suggestions, smooth cursor movement, add motion effects, and place the final composition inside a styled frame with wallpapers, colors, gradients, blur, padding, and shadows.
 
 <p>
-  <img src="./docs/media/feature1.gif" width="450" alt="Recordly cursor and zoom demo video">
+  <img src="./docs/media/feature1.gif" width="450" alt="Zoomify cursor and zoom demo video">
 </p>
 
 ## Dynamic webcam bubble overlays
 Add webcam footage as an overlay bubble, position it with presets or custom coordinates, mirror it, control shadow and roundness, and optionally make it react to zoom so it stays visually balanced during motion.
 
 <p>
-  <img src="./docs/media/feature2.gif" width="450" alt="Recordly webcam overlay demo video">
+  <img src="./docs/media/feature2.gif" width="450" alt="Zoomify webcam overlay demo video">
 </p>
 
 ## Timeline editing built for demos
-Use drag-and-drop timeline tools for zooms, trims, speed regions, annotations, extra audio regions, and crop-aware edits. Save and reopen work as `.recordly` project files.
+Use drag-and-drop timeline tools for zooms, trims, speed regions, annotations, extra audio regions, and crop-aware edits. Save and reopen work as `.zoomify` project files.
 
 <p>
   <img width="450" alt="timeline editor" src="https://github.com/user-attachments/assets/3692bd8f-7b8d-4a93-b696-d17c828487ea" />
@@ -66,9 +72,9 @@ Use drag-and-drop timeline tools for zooms, trims, speed regions, annotations, e
 
 ## Extensions & Marketplace
 
-Recordly has a community-driven extension system. Anyone can build and publish extensions that add new capabilities to Recordly — cursor click sounds, device frames, browser mockups, wallpapers, render hooks, settings panels, and more.
+Zoomify has a community-driven extension system. Anyone can build and publish extensions that add new capabilities to Zoomify — cursor click sounds, device frames, browser mockups, wallpapers, render hooks, settings panels, and more.
 
-Browse and install community extensions from the [Recordly Marketplace](https://marketplace.recordly.dev/extensions).
+Browse and install community extensions from the [Zoomify Marketplace](https://marketplace.zoomify.dev/extensions).
 
 ---
 
@@ -80,7 +86,7 @@ Browse and install community extensions from the [Recordly Marketplace](https://
 - Jump directly from recording into the editor
 - Capture microphone audio and system audio
 - Use native capture backends where supported
-- Resume editing from saved `.recordly` project files
+- Resume editing from saved `.zoomify` project files
 - Open existing recordings or existing project files from the app
 
 ### Timeline and Editing
@@ -154,15 +160,15 @@ Browse and install community extensions from the [Recordly Marketplace](https://
 # Screenshots
 
 <p align="center">
-  <img src="https://i.postimg.cc/8CrQtGJf/Screenshot-2026-04-30-at-5-11-52-pm.png" width="700" alt="Recordly recording interface screenshot">
+  <img src="https://i.postimg.cc/8CrQtGJf/Screenshot-2026-04-30-at-5-11-52-pm.png" width="700" alt="Zoomify recording interface screenshot">
 </p>
 
 <p align="center">
-  <img src="https://i.postimg.cc/pLSMfrTM/Screenshot-2026-04-30-at-5-11-45-pm.png" width="700" alt="Recordly editor screenshot">
+  <img src="https://i.postimg.cc/pLSMfrTM/Screenshot-2026-04-30-at-5-11-45-pm.png" width="700" alt="Zoomify editor screenshot">
 </p>
 
 <p align="center">
-  <img src="https://i.postimg.cc/Zn9VY6bg/Screenshot-2026-03-18-at-6-32-59-pm.png" width="700" alt="Recordly timeline screenshot">
+  <img src="https://i.postimg.cc/Zn9VY6bg/Screenshot-2026-03-18-at-6-32-59-pm.png" width="700" alt="Zoomify timeline screenshot">
 </p>
 
 ---
@@ -173,19 +179,19 @@ Browse and install community extensions from the [Recordly Marketplace](https://
 
 Prebuilt releases are available at:
 
-https://github.com/webadderallorg/Recordly/releases
+https://github.com/webadderallorg/Zoomify/releases
 
 ---
 
 ## Arch Linux / Manjaro (yay)
 
-Install from the AUR ([recordly-bin](https://aur.archlinux.org/packages/recordly-bin)):
+Install from the AUR ([zoomify-bin](https://aur.archlinux.org/packages/zoomify-bin)):
 
 ```bash
-yay -S recordly-bin
+yay -S zoomify-bin
 ```
 
-PKGBUILD, desktop entry, release sync, and optional **local-from-source** packaging live in **[recordly-aur](https://github.com/firtoz/recordly-aur)** so this repository stays free of Arch release chores. For maintainer contact and how the package is updated, see that repo or the AUR package page.
+PKGBUILD, desktop entry, release sync, and optional **local-from-source** packaging live in **[zoomify-aur](https://github.com/firtoz/zoomify-aur)** so this repository stays free of Arch release chores. For maintainer contact and how the package is updated, see that repo or the AUR package page.
 
 ---
 
@@ -206,8 +212,8 @@ sudo apt install build-essential cmake libx11-dev libxtst-dev libxrandr-dev libx
 ### Steps
 
 ```bash
-git clone https://github.com/webadderallorg/Recordly.git recordly
-cd recordly
+git clone https://github.com/webadderallorg/Zoomify.git zoomify
+cd zoomify
 npm install
 npm run dev
 ```
@@ -233,7 +239,7 @@ Locally built apps may be quarantined by macOS.
 Remove the quarantine flag with:
 
 ```bash
-xattr -rd com.apple.quarantine /Applications/Recordly.app
+xattr -rd com.apple.quarantine /Applications/Zoomify.app
 ```
 
 ---
@@ -255,7 +261,7 @@ xattr -rd com.apple.quarantine /Applications/Recordly.app
 
 ## Record
 
-1. Launch Recordly.
+1. Launch Zoomify.
 2. Select a screen or window.
 3. Choose microphone and system-audio options.
 4. Start recording.
@@ -272,7 +278,7 @@ Inside the editor you can:
 - add extra audio regions
 - crop the frame and choose an aspect ratio
 
-Save your work anytime as a `.recordly` project.
+Save your work anytime as a `.zoomify` project.
 
 ## Export
 
@@ -289,7 +295,7 @@ You can adjust format-specific settings such as quality, GIF frame rate, GIF loo
 
 ### Cursor capture
 
-Recordly renders a polished cursor overlay on top of the recording. Platform cursor-hiding behavior still depends on OS support.
+Zoomify renders a polished cursor overlay on top of the recording. Platform cursor-hiding behavior still depends on OS support.
 
 **macOS**
 - ScreenCaptureKit can exclude the real cursor cleanly.
@@ -319,7 +325,7 @@ System audio support varies by platform.
 
 # How It Works
 
-Recordly combines a platform-specific capture layer with a renderer-driven editor and export pipeline.
+Zoomify combines a platform-specific capture layer with a renderer-driven editor and export pipeline.
 
 **Capture**
 - Electron coordinates recording and application flow
@@ -337,7 +343,7 @@ Recordly combines a platform-specific capture layer with a renderer-driven edito
 - The same scene logic used in preview is rendered into exported MP4 or GIF output
 
 **Projects**
-- `.recordly` files store the source media path plus editor state so work can be reopened later
+- `.zoomify` files store the source media path plus editor state so work can be reopened later
 
 ---
 
@@ -363,7 +369,7 @@ See `CONTRIBUTING.md` for guidelines.
 
 Bug reports and feature requests:
 
-https://github.com/webadderallorg/Recordly/issues
+https://github.com/webadderallorg/Zoomify/issues
 
 Pull requests are welcome.
 
@@ -389,7 +395,7 @@ Pull requests are welcome.
 
 # License
 
-Recordly is licensed under the **AGPL 3.0**.
+Zoomify is licensed under the **AGPL 3.0**.
 
 ---
 
@@ -397,7 +403,7 @@ Recordly is licensed under the **AGPL 3.0**.
 
 ## Acknowledgements
 
-Recordly originally started as a fork of [OpenScreen](https://github.com/siddharthvaddem/openscreen) and has been rewritten (majority code).
+Zoomify originally started as a fork of [OpenScreen](https://github.com/siddharthvaddem/openscreen) and has been rewritten (majority code).
 
 Created by  
 [@webadderall](https://x.com/webadderall)

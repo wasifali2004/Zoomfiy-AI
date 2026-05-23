@@ -2,7 +2,7 @@
  * Extension Marketplace — Main Process
  *
  * Handles fetching, downloading, and installing extensions from the
- * Recordly marketplace API. Also provides admin review endpoints.
+ * Zoomify marketplace API. Also provides admin review endpoints.
  */
 
 import { createWriteStream, existsSync } from "node:fs";
@@ -25,7 +25,7 @@ import type {
 // Configuration
 // ---------------------------------------------------------------------------
 
-const MARKETPLACE_API_BASE = "https://marketplace.recordly.dev/extensions/api/v1";
+const MARKETPLACE_API_BASE = "https://marketplace.zoomify.dev/extensions/api/v1";
 const REQUEST_TIMEOUT_MS = 15_000;
 
 // ---------------------------------------------------------------------------
@@ -54,12 +54,12 @@ async function assertNoEscapedFiles(dir: string, root: string): Promise<void> {
 
 function getMarketplaceUrl(): string {
 	// Allow explicit override for local marketplace development.
-	if (process.env.RECORDLY_MARKETPLACE_URL) return process.env.RECORDLY_MARKETPLACE_URL;
+	if (process.env.ZOOMIFY_MARKETPLACE_URL) return process.env.ZOOMIFY_MARKETPLACE_URL;
 	return MARKETPLACE_API_BASE;
 }
 
 function getAdminKey(): string | undefined {
-	return process.env.RECORDLY_ADMIN_KEY;
+	return process.env.ZOOMIFY_ADMIN_KEY;
 }
 
 // ---------------------------------------------------------------------------
@@ -77,14 +77,14 @@ async function marketplaceFetch<T>(
 	try {
 		const headers: Record<string, string> = {
 			"Content-Type": "application/json",
-			"X-Recordly-Version": app.getVersion(),
-			"X-Recordly-Platform": process.platform,
+			"X-Zoomify-Version": app.getVersion(),
+			"X-Zoomify-Platform": process.platform,
 		};
 
 		// Attach admin key for privileged endpoints
 		if (options.admin) {
 			const key = getAdminKey();
-			if (!key) throw new Error("Admin key not configured (set RECORDLY_ADMIN_KEY env var)");
+			if (!key) throw new Error("Admin key not configured (set ZOOMIFY_ADMIN_KEY env var)");
 			headers["X-Admin-Key"] = key;
 		}
 
@@ -168,8 +168,8 @@ export async function downloadAndInstallExtension(
 ): Promise<{ success: boolean; error?: string }> {
 	// Validate download URL against allowed marketplace origins
 	const allowedOrigins = [
-		"https://marketplace.recordly.dev",
-		"https://recordly.dev",
+		"https://marketplace.zoomify.dev",
+		"https://zoomify.dev",
 		...(app.isPackaged ? [] : ["http://localhost:3001"]),
 	];
 	try {
@@ -181,7 +181,7 @@ export async function downloadAndInstallExtension(
 		return { success: false, error: "Invalid download URL" };
 	}
 
-	const tempDir = path.join(app.getPath("temp"), `recordly-ext-${extensionId}-${Date.now()}`);
+	const tempDir = path.join(app.getPath("temp"), `zoomify-ext-${extensionId}-${Date.now()}`);
 	const zipPath = path.join(tempDir, "extension.zip");
 
 	try {
@@ -197,7 +197,7 @@ export async function downloadAndInstallExtension(
 			response = await fetch(downloadUrl, {
 				signal: controller.signal,
 				headers: {
-					"X-Recordly-Version": app.getVersion(),
+					"X-Zoomify-Version": app.getVersion(),
 				},
 			});
 		} finally {
@@ -265,14 +265,14 @@ export async function downloadAndInstallExtension(
 
 		// If there's a single directory, look inside it for the manifest.
 		const dirs = entries.filter((e) => e.isDirectory());
-		if (dirs.length === 1 && !existsSync(path.join(extractDir, "recordly-extension.json"))) {
+		if (dirs.length === 1 && !existsSync(path.join(extractDir, "zoomify-extension.json"))) {
 			manifestDir = path.join(extractDir, dirs[0].name);
 		}
 
 		// Verify manifest exists
-		if (!existsSync(path.join(manifestDir, "recordly-extension.json"))) {
+		if (!existsSync(path.join(manifestDir, "zoomify-extension.json"))) {
 			throw new Error(
-				"Downloaded extension does not contain a recordly-extension.json manifest",
+				"Downloaded extension does not contain a zoomify-extension.json manifest",
 			);
 		}
 
@@ -285,7 +285,7 @@ export async function downloadAndInstallExtension(
 		// Track download count (fire-and-forget — CDN may cache the GET, so POST separately)
 		fetch(`${getMarketplaceUrl()}/extensions/${encodeURIComponent(extensionId)}/download`, {
 			method: "POST",
-			headers: { "X-Recordly-Version": app.getVersion() },
+			headers: { "X-Zoomify-Version": app.getVersion() },
 		}).catch(() => undefined);
 
 		return { success: true };

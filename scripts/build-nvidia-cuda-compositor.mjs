@@ -18,11 +18,11 @@ const bundledDir = path.join(
 	"bin",
 	process.arch === "arm64" ? "win32-arm64" : "win32-x64",
 );
-const bundledExePath = path.join(bundledDir, "recordly-nvidia-cuda-compositor.exe");
-const helperId = "recordly-nvidia-cuda-compositor";
+const bundledExePath = path.join(bundledDir, "zoomify-nvidia-cuda-compositor.exe");
+const helperId = "zoomify-nvidia-cuda-compositor";
 const generatorArch = process.arch === "arm64" ? "ARM64" : "x64";
 const videoCodecSdkRoot =
-	process.env.RECORDLY_NVIDIA_VIDEO_CODEC_SDK_ROOT?.trim() ||
+	process.env.ZOOMIFY_NVIDIA_VIDEO_CODEC_SDK_ROOT?.trim() ||
 	path.join(projectRoot, ".tmp", "video-sdk-samples");
 
 if (process.platform !== "win32") {
@@ -42,7 +42,7 @@ function fallbackToBundledHelperOrExit(reason) {
 			helperId,
 			sourceDir,
 			binaryPath: bundledExePath,
-			binaryName: "recordly-nvidia-cuda-compositor.exe",
+			binaryName: "zoomify-nvidia-cuda-compositor.exe",
 		});
 		if (!verification.ok) {
 			console.warn(
@@ -113,7 +113,7 @@ function findCmake() {
 
 if (!existsSync(path.join(videoCodecSdkRoot, "Samples", "NvCodec"))) {
 	fallbackToBundledHelperOrExit(
-		`NVIDIA Video Codec SDK samples not found at ${videoCodecSdkRoot}. Set RECORDLY_NVIDIA_VIDEO_CODEC_SDK_ROOT to build from source.`,
+		`NVIDIA Video Codec SDK samples not found at ${videoCodecSdkRoot}. Set ZOOMIFY_NVIDIA_VIDEO_CODEC_SDK_ROOT to build from source.`,
 	);
 }
 
@@ -135,7 +135,7 @@ console.log("[build-nvidia-cuda-compositor] Configuring CMake...");
 try {
 	clearCmakeCache();
 	execSync(
-		`${cmake} .. -G "Visual Studio 17 2022" -A ${generatorArch} -DRECORDLY_NVIDIA_VIDEO_CODEC_SDK_ROOT="${videoCodecSdkRoot}"`,
+		`${cmake} .. -G "Visual Studio 17 2022" -A ${generatorArch} -DZOOMIFY_NVIDIA_VIDEO_CODEC_SDK_ROOT="${videoCodecSdkRoot}"`,
 		{
 			cwd: buildDir,
 			stdio: "inherit",
@@ -147,7 +147,7 @@ try {
 	try {
 		clearCmakeCache();
 		execSync(
-			`${cmake} .. -G "Visual Studio 16 2019" -A ${generatorArch} -DRECORDLY_NVIDIA_VIDEO_CODEC_SDK_ROOT="${videoCodecSdkRoot}"`,
+			`${cmake} .. -G "Visual Studio 16 2019" -A ${generatorArch} -DZOOMIFY_NVIDIA_VIDEO_CODEC_SDK_ROOT="${videoCodecSdkRoot}"`,
 			{
 				cwd: buildDir,
 				stdio: "inherit",
@@ -174,7 +174,7 @@ try {
 	);
 }
 
-const exePath = path.join(buildDir, "Release", "recordly-nvidia-cuda-compositor.exe");
+const exePath = path.join(buildDir, "Release", "zoomify-nvidia-cuda-compositor.exe");
 if (!existsSync(exePath)) {
 	console.error("[build-nvidia-cuda-compositor] Expected exe not found at", exePath);
 	process.exit(1);
@@ -188,6 +188,6 @@ const manifestPath = updateNativeHelperManifest({
 	helperId,
 	sourceDir,
 	binaryPath: bundledExePath,
-	binaryName: "recordly-nvidia-cuda-compositor.exe",
+	binaryName: "zoomify-nvidia-cuda-compositor.exe",
 });
 console.log(`[build-nvidia-cuda-compositor] Updated helper manifest: ${manifestPath}`);

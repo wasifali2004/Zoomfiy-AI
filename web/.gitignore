@@ -1,0 +1,5 @@
+.env*
+!.env.local.example
+.next
+.next-start.*.log
+node_modules

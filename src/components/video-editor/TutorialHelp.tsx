@@ -15,9 +15,9 @@ import { formatBinding, SHORTCUT_ACTIONS, SHORTCUT_LABELS } from "@/lib/shortcut
 import { formatShortcut } from "@/utils/platformUtils";
 import { toast } from "sonner";
 
-export const RECORDLY_ISSUES_URL = "https://github.com/webadderallorg/Recordly/issues";
-const RECORDLY_DISCORD_URL = "https://discord.gg/sdv2FBVNgE";
-const RECORDLY_X_URL = "https://x.com/webadderall";
+export const ZOOMIFY_ISSUES_URL = "https://github.com/webadderallorg/Zoomify/issues";
+const ZOOMIFY_DISCORD_URL = "https://discord.gg/sdv2FBVNgE";
+const ZOOMIFY_X_URL = "https://x.com/webadderall";
 const CONTACT_EMAIL = "youngchen3442@gmail.com";
 export const APP_HEADER_ACTION_BUTTON_CLASS = "h-7 px-2 text-xs text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all gap-1.5";
 export const APP_HEADER_ICON_BUTTON_CLASS = "h-7 w-7 p-0 text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all";
@@ -54,7 +54,7 @@ export function DiscordLinkButton() {
 			type="button"
 			variant="ghost"
 			size="sm"
-			onClick={() => void openExternalLink(RECORDLY_DISCORD_URL, t("feedback.openFailed", "Failed to open link."))}
+			onClick={() => void openExternalLink(ZOOMIFY_DISCORD_URL, t("feedback.openFailed", "Failed to open link."))}
 			className={APP_HEADER_ICON_BUTTON_CLASS}
 			title={t("common.app.discord", "Join Discord")}
 			aria-label={t("common.app.discord", "Join Discord")}
@@ -117,7 +117,7 @@ export function FeedbackDialog() {
 							<Button
 								type="button"
 								variant="outline"
-								onClick={() => void openExternalLink(RECORDLY_X_URL, t("feedback.openFailed", "Failed to open link."))}
+								onClick={() => void openExternalLink(ZOOMIFY_X_URL, t("feedback.openFailed", "Failed to open link."))}
 								className="border-foreground/10 bg-foreground/5 text-foreground hover:bg-foreground/10 hover:text-foreground"
 							>
 								<Twitter className="h-3.5 w-3.5" />
@@ -127,7 +127,7 @@ export function FeedbackDialog() {
 					<Button
 						type="button"
 						variant="outline"
-						onClick={() => void openExternalLink(RECORDLY_ISSUES_URL, t("feedback.openFailed", "Failed to open link."))}
+						onClick={() => void openExternalLink(ZOOMIFY_ISSUES_URL, t("feedback.openFailed", "Failed to open link."))}
 						className="h-10 w-full justify-between border-foreground/10 bg-foreground/5 px-4 text-foreground hover:bg-foreground/10 hover:text-foreground"
 					>
 						<span className="flex items-center gap-2 text-sm font-medium">

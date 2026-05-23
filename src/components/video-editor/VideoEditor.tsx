@@ -159,7 +159,7 @@ import {
 	DiscordLinkButton,
 	FeedbackDialog,
 	openExternalLink,
-	RECORDLY_ISSUES_URL,
+	ZOOMIFY_ISSUES_URL,
 } from "./TutorialHelp";
 import TimelineEditor, { type TimelineEditorHandle } from "./timeline/TimelineEditor";
 import { normalizeCursorTelemetry } from "./timeline/zoomSuggestionUtils";
@@ -1611,7 +1611,7 @@ export default function VideoEditor() {
 			currentProjectPath?.split(/[\\/]/).pop() ??
 			currentSourcePath?.split(/[\\/]/).pop() ??
 			"";
-		const withoutExtension = fileName.replace(/\.recordly$/i, "").replace(/\.[^.]+$/, "");
+		const withoutExtension = fileName.replace(/\.zoomify$/i, "").replace(/\.[^.]+$/, "");
 		return withoutExtension || t("editor.project.untitled", "Untitled");
 	}, [currentProjectPath, currentSourcePath, t]);
 
@@ -4596,7 +4596,7 @@ export default function VideoEditor() {
 			return;
 		}
 
-		// When smoke-export opens a .recordly project, the cursor telemetry
+		// When smoke-export opens a .zoomify project, the cursor telemetry
 		// sidecar is loaded asynchronously after the editor state applies.
 		// Without this gate the auto-export fires before telemetry arrives and
 		// produces a video with no cursor/zoom animations.
@@ -4802,7 +4802,7 @@ export default function VideoEditor() {
 
 	const openLightningIssues = useCallback(async () => {
 		await openExternalLink(
-			RECORDLY_ISSUES_URL,
+			ZOOMIFY_ISSUES_URL,
 			t("editor.feedback.openFailed", "Failed to open link."),
 		);
 	}, [t]);
@@ -4894,7 +4894,7 @@ export default function VideoEditor() {
 					<DialogDescription className="text-muted-foreground">
 						{t(
 							"editor.nativeCaptureUnavailable.description",
-							"Your device does not support native capture. This could be for a variety of reasons we haven’t figured out yet. This doesn’t break Recordly, but it does make cursor smoothing impossible.",
+							"Your device does not support native capture. This could be for a variety of reasons we haven’t figured out yet. This doesn’t break Zoomify, but it does make cursor smoothing impossible.",
 						)}
 					</DialogDescription>
 				</DialogHeader>
@@ -5020,7 +5020,7 @@ export default function VideoEditor() {
 								aria-label={t("editor.project.renameInput", "Project name")}
 							/>
 							<span className="shrink-0 text-xs font-medium tracking-tight text-muted-foreground/70">
-								.recordly
+								.zoomify
 							</span>
 						</form>
 					) : (
@@ -5038,7 +5038,7 @@ export default function VideoEditor() {
 								{projectDisplayName}
 							</span>
 							<span className="shrink-0 text-xs font-medium tracking-tight text-muted-foreground/70">
-								.recordly
+								.zoomify
 							</span>
 						</button>
 					)}
