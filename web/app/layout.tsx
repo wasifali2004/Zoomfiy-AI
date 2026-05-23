@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/components/auth-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({
 				<AuthProvider>
 					<ThemeProvider>{children}</ThemeProvider>
 				</AuthProvider>
+				<Analytics />
 			</body>
 		</html>
 	);

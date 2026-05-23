@@ -599,12 +599,16 @@ function ThemeToggle() {
 	return (
 		<button
 			type="button"
-			className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-all hover:-translate-y-0.5 hover:border-ink hover:bg-soft hover:shadow-soft"
+			className="group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors duration-200 hover:border-ink hover:bg-soft"
 			onClick={toggleTheme}
 			aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
 		>
 			{isDark ? (
-				<svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					className="h-5 w-5 transition-transform duration-200 ease-out group-hover:rotate-12 group-active:scale-95"
+					aria-hidden="true"
+				>
 					<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
 					<path
 						d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"
@@ -615,7 +619,11 @@ function ThemeToggle() {
 					/>
 				</svg>
 			) : (
-				<svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					className="h-5 w-5 transition-transform duration-200 ease-out group-hover:-rotate-12 group-active:scale-95"
+					aria-hidden="true"
+				>
 					<path
 						d="M20 14.7A7.8 7.8 0 0 1 9.3 4a8 8 0 1 0 10.7 10.7Z"
 						fill="none"
@@ -693,6 +701,8 @@ export function LandingPage() {
 	const scrolled = useScrolled();
 	const isSignedIn = status === "authenticated" && Boolean(session?.user);
 
+	const goToPricing = useCallback(() => scrollToId("pricing"), []);
+
 	const openSignIn = useCallback((intent: "signin" | "checkout") => {
 		setAuthIntent(intent);
 		setAuthModalOpen(true);
@@ -766,18 +776,16 @@ export function LandingPage() {
 						<button
 							type="button"
 							className="inline-flex min-h-10 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:shadow-soft disabled:cursor-not-allowed disabled:opacity-60 sm:hidden"
-							onClick={startCheckout}
-							disabled={checkoutLoading}
+							onClick={goToPricing}
 						>
-							{checkoutLoading ? "..." : "Get"}
+							Get
 						</button>
 						{isSignedIn ? (
 							<>
 								<CheckoutButton
 									wrapperClassName="hidden sm:flex"
 									className="min-h-10 px-4 py-2 text-sm"
-									onClick={startCheckout}
-									isLoading={checkoutLoading}
+									onClick={goToPricing}
 								>
 									Get Zoomify
 								</CheckoutButton>
@@ -799,8 +807,7 @@ export function LandingPage() {
 								<CheckoutButton
 									wrapperClassName="hidden sm:flex"
 									className="min-h-10 px-4 py-2 text-sm"
-									onClick={startCheckout}
-									isLoading={checkoutLoading}
+									onClick={goToPricing}
 								>
 									Get Zoomify
 								</CheckoutButton>
@@ -826,9 +833,7 @@ export function LandingPage() {
 					<StaggerItem>
 						<div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
 							<CheckoutButton
-								onClick={startCheckout}
-								isLoading={checkoutLoading}
-								error={checkoutError}
+								onClick={goToPricing}
 							>
 								Get Zoomify for $5
 							</CheckoutButton>
@@ -1087,9 +1092,7 @@ export function LandingPage() {
 					<StaggerItem>
 						<CheckoutButton
 							variant="dark"
-							onClick={startCheckout}
-							isLoading={checkoutLoading}
-							error={checkoutError}
+							onClick={goToPricing}
 						>
 							Get Zoomify
 						</CheckoutButton>
