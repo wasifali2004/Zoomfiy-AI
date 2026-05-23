@@ -1,6 +1,7 @@
-import { SupabaseAdapter } from "@auth/supabase-adapter";
+import { PrismaAdapter } from "@auth/prisma-adapter";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import { prisma } from "@/lib/prisma";
 
 function readEnv(...names: string[]) {
 	for (const name of names) {
@@ -14,30 +15,6 @@ function readEnv(...names: string[]) {
 	return undefined;
 }
 
-function deriveSupabaseUrlFromConnectionString() {
-	const connectionString = process.env.SUPABASE_CONNECTION_STRING;
-
-	if (!connectionString) {
-		return undefined;
-	}
-
-	try {
-		const parsed = new URL(connectionString);
-		const username = decodeURIComponent(parsed.username);
-		const projectRef = username.startsWith("postgres.")
-			? username.replace("postgres.", "")
-			: undefined;
-
-		return projectRef ? `https://${projectRef}.supabase.co` : undefined;
-	} catch {
-		return undefined;
-	}
-}
-
-const supabaseUrl =
-	readEnv("SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL") ??
-	deriveSupabaseUrlFromConnectionString();
-const supabaseSecret = readEnv("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET");
 const googleClientId = readEnv("AUTH_GOOGLE_ID", "GOOGLE_CLIENT_ID", "OAUTH_CLIENT_ID");
 const googleClientSecret = readEnv(
 	"AUTH_GOOGLE_SECRET",
@@ -45,27 +22,13 @@ const googleClientSecret = readEnv(
 	"OAUTH_CLIENT_SECRET",
 );
 
-const adapter =
-	supabaseUrl && supabaseSecret
-		? SupabaseAdapter({
-				url: supabaseUrl,
-				secret: supabaseSecret,
-			})
-		: undefined;
-
-if (!adapter) {
-	console.warn(
-		"[auth] SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required for the Supabase Auth.js adapter.",
-	);
-}
-
 if (!googleClientId || !googleClientSecret) {
 	console.warn("[auth] Google OAuth credentials are missing.");
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
 	trustHost: true,
-	adapter,
+	adapter: PrismaAdapter(prisma),
 	providers: [
 		Google({
 			clientId: googleClientId ?? "",
@@ -73,7 +36,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 		}),
 	],
 	session: {
-		strategy: adapter ? "database" : "jwt",
+		strategy: "database",
 	},
 	callbacks: {
 		session({ session, token, user }) {

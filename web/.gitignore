@@ -3,3 +3,5 @@
 .next
 .next-start.*.log
 node_modules
+
+/lib/generated/prisma
