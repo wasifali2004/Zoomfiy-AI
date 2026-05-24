@@ -5,6 +5,7 @@
 import { motion, useInView } from "framer-motion";
 import { signOut, useSession } from "next-auth/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { BrandWord } from "@/components/brand-word";
 import { FadeUp, Stagger, StaggerItem } from "@/components/fade-up";
 import { SignInModal } from "@/components/sign-in-modal";
@@ -215,6 +216,10 @@ function useCounter(value: number, decimals = 0) {
 	};
 }
 
+function isVideoSource(src: string) {
+	return /\.(mp4|webm|mov)$/i.test(src);
+}
+
 function Logo() {
 	return (
 		<button
@@ -323,9 +328,11 @@ function ProductFrame({
 	alt: string;
 	label?: string;
 }) {
+	const isVideo = isVideoSource(src);
+
 	return (
 		<motion.div
-			className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-line bg-paper p-3 shadow-soft"
+			className="mx-auto max-w-6xl overflow-hidden rounded-xl border border-line bg-paper p-3 shadow-soft"
 			whileHover={{ y: -4 }}
 			transition={{ duration: 0.25 }}
 		>
@@ -337,11 +344,22 @@ function ProductFrame({
 				</div>
 				<span className="text-xs font-medium text-muted">{label || "Zoomify Editor"}</span>
 			</div>
-			<img
-				src={src}
-				alt={alt}
-				className="aspect-[16/10] max-h-[680px] w-full rounded-lg border border-line bg-soft object-contain"
-			/>
+			<div className="aspect-video max-h-[720px] w-full overflow-hidden rounded-lg border border-line bg-soft">
+				{isVideo ? (
+					<video
+						src={src}
+						className="h-full w-full object-contain"
+						aria-label={alt}
+						autoPlay
+						loop
+						muted
+						playsInline
+						preload="metadata"
+					/>
+				) : (
+					<img src={src} alt={alt} className="h-full w-full object-contain" />
+				)}
+			</div>
 		</motion.div>
 	);
 }
@@ -701,7 +719,10 @@ export function LandingPage() {
 	const scrolled = useScrolled();
 	const isSignedIn = status === "authenticated" && Boolean(session?.user);
 
-	const goToPricing = useCallback(() => scrollToId("pricing"), []);
+	const goToPricing = useCallback(() => {
+		track("Get Zoomify Clicked", { target: "pricing" });
+		scrollToId("pricing");
+	}, []);
 
 	const openSignIn = useCallback((intent: "signin" | "checkout") => {
 		setAuthIntent(intent);
@@ -710,12 +731,14 @@ export function LandingPage() {
 
 	const startCheckout = useCallback(async () => {
 		if (status !== "authenticated") {
+			track("Checkout Sign In Required");
 			openSignIn("checkout");
 			return;
 		}
 
 		setCheckoutLoading(true);
 		setCheckoutError("");
+		track("Checkout Started");
 
 		try {
 			const response = await fetch("/api/checkout", { method: "POST" });
@@ -853,7 +876,7 @@ export function LandingPage() {
 
 				<FadeUp className="mt-14" delay={0.16}>
 					<ProductFrame
-						src="/media/feature1.gif"
+						src="/media/hero.mp4"
 						alt="Zoomify recording editor showing an automatic cursor-follow zoom preview"
 						label="Zoomify automatic focus preview"
 					/>
@@ -981,11 +1004,26 @@ export function LandingPage() {
 										<h3 className="text-2xl font-bold text-ink">{step.title}</h3>
 									</div>
 									<p className="mb-5 text-base leading-7 text-muted">{step.copy}</p>
-									<img
-										src={step.image}
-										alt={`${step.title} in Zoomify`}
-										className="aspect-[16/10] w-full rounded-lg border border-line object-cover"
-									/>
+									<div className="aspect-video w-full overflow-hidden rounded-lg border border-line bg-soft">
+										{isVideoSource(step.image) ? (
+											<video
+												src={step.image}
+												className="h-full w-full object-contain"
+												aria-label={`${step.title} in Zoomify`}
+												autoPlay
+												loop
+												muted
+												playsInline
+												preload="metadata"
+											/>
+										) : (
+											<img
+												src={step.image}
+												alt={`${step.title} in Zoomify`}
+												className="h-full w-full object-cover"
+											/>
+										)}
+									</div>
 								</motion.article>
 							</StaggerItem>
 						))}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/components/auth-provider";
 import { ThemeProvider } from "@/components/theme-provider";
+import { VercelAnalytics } from "@/components/vercel-analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function RootLayout({
 				<AuthProvider>
 					<ThemeProvider>{children}</ThemeProvider>
 				</AuthProvider>
-				<Analytics />
+				<VercelAnalytics />
 			</body>
 		</html>
 	);
